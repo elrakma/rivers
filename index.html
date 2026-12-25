@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAVIDAD RIVERS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: #fff0d5;
+    background: radial-gradient(
+        ellipse at top,
+        #86472e,
+        #4b2030 45%,
+        #21101c 100%
+    );
+    overflow-x: hidden;
+}
+
+#nieve {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.luces {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 65px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 85px 20px;
+}
+
+.tarjeta {
+    position: relative;
+    width: min(680px, 100%);
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid #d7a76080;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #642e36ed,
+        #351725f5
+    );
+    box-shadow:
+        0 20px 70px #18091499,
+        inset 0 0 40px #f9af4815;
+}
+
+.tarjeta::before {
+    content: "✧";
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    color: #f6cf86;
+    font-size: 28px;
+}
+
+.tarjeta::after {
+    content: "✧";
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    color: #f6cf86;
+    font-size: 28px;
+}
+
+h1 {
+    font-weight: normal;
+    color: #ffe0a1;
+    font-size: clamp(34px, 7vw, 62px);
+    line-height: 1.1;
+    margin: 20px 0;
+    text-shadow: 0 0 25px #ffb35055;
+}
+
+p {
+    font-size: clamp(17px, 3vw, 22px);
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.etiqueta {
+    color: #f6cf86;
+    font: 600 11px system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.nostalgia {
+    font-style: italic;
+    color: #efceb1;
+}
+
+button {
+    cursor: pointer;
+    font: 600 15px system-ui, sans-serif;
+}
+
+.boton {
+    padding: 15px 27px;
+    margin-top: 18px;
+    color: #431d21;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg, #ffe0a0, #e6a94e
+    );
+    box-shadow: 0 5px 22px #f9b74744;
+    transition: transform .25s;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+.icono {
+    font-size: 65px;
+    display: block;
+    animation: flotar 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #ffc45766);
+}
+
+@keyframes flotar {
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+.aparecer {
+    animation: aparecer .9s ease both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.polaroid {
+    width: min(320px, 90%);
+    margin: 25px auto;
+    padding: 12px 12px 18px;
+    background: #f9e5c3;
+    color: #583529;
+    transform: rotate(-3deg);
+    box-shadow: 0 10px 25px #160b16aa;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.firma-foto {
+    font-size: 17px;
+    font-style: italic;
+    margin-top: 12px;
+}
+
+.carta {
+    background: repeating-linear-gradient(
+        #f8e6c9 0px,
+        #f8e6c9 31px,
+        #e8d0aa 32px,
+        #e8d0aa 33px
+    );
+    color: #543126;
+    padding: 24px;
+    border-radius: 5px;
+    text-align: left;
+    box-shadow: 0 8px 20px #210e1970;
+}
+
+.carta p {
+    font-size: 19px;
+    line-height: 1.75;
+}
+
+#sonido {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 5;
+    padding: 10px 16px;
+    border: 1px solid #d7a76080;
+    background: #4b2339;
+    color: #fff0d5;
+    border-radius: 25px;
+}
+
+.progreso {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.punto {
+    width: 8px;
+    height: 8px;
+    background: #b7785a66;
+    border-radius: 50%;
+}
+
+.activo {
+    background: #f6cf86;
+    box-shadow: 0 0 10px #ffd687;
+}
+
+#destellos {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.destello {
+    position: absolute;
+    color: #ffdb91;
+    animation: explosion 1.3s ease-out forwards;
+}
+
+@keyframes explosion {
+    to {
+        transform: translate(var(--x), var(--y)) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="nieve" aria-hidden="true"></canvas>
+
+<svg class="luces" viewBox="0 0 1000 65"
+     preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 5 Q250 85 500 15 Q750 85 1000 5"
+          stroke="#b69b69" stroke-width="2" fill="none"/>
+    <g id="bombillas"></g>
+</svg>
+
+<main>
+    <section class="tarjeta" id="escenario" aria-live="polite"></section>
+</main>
+
+<button id="sonido" hidden>♫ Silenciar</button>
+<div id="destellos" aria-hidden="true"></div>
+
+<script>
+
+// ==========================================
+// ✨ AQUÍ PUEDES ESCRIBIR TUS PROPIAS PALABRAS
+// ==========================================
+
+const sorpresa = {
+
+    nombre: "Rivers",
+
+    inicio: "Eres mi mejor amiga, mi única amiga, la que siempre esta ahí sin importar nada",
+
+    mensaje: "Gracias por cada risa, cada conversación y cada momento que hemos compartido.",
+
+    recuerdo: "Hay momentos que me gustaría guardar para siempre, este es uno de ellos",
+
+    carta: `,
+Sabes, cuando vi nuestra foto juntos, supe que tengo a la mejor amiga del mundo, no sabes lo bonito que sentí,
+no me había dado cuenta de lo afortunado que soy de tenerte como mi mejor amiga, de poder compartir un poco de 
+mi vida contigo. 
+A veces me preguntan el porque no tengo amigos, pero para qué quiero más, si con mi Rivers es mucho más que suficiente.
+Te quiero mucho Rivers
+`,
+
+    firma: "Te quiero, Ángel",
+
+    final: "¡Feliz Navidad Rivers!",
+
+    foto: "foto.jpg",
+
+   
+    musica: ""
+
+};
+
+
+
+const escenario = document.getElementById("escenario");
+const sonido = document.getElementById("sonido");
+
+let pagina = 0;
+
+function crear(etiqueta, clase, texto) {
+    const elemento = document.createElement(etiqueta);
+
+    if (clase) elemento.className = clase;
+
+    if (texto !== undefined) {
+        elemento.textContent = texto;
+    }
+
+    return elemento;
+}
+
+function mostrar() {
+
+    escenario.replaceChildren();
+
+    const contenido = crear("div", "aparecer");
+    escenario.append(contenido);
+
+    function agregar(etiqueta, clase, texto) {
+        const elemento = crear(etiqueta, clase, texto);
+        contenido.append(elemento);
+        return elemento;
+    }
+
+    function boton(texto, accion) {
+        const b = agregar("button", "boton", texto);
+        b.onclick = accion;
+    }
+
+    function avanzar() {
+        pagina++;
+        celebrar();
+        mostrar();
+    }
+
+    // PANTALLA 1 — Invitación
+
+    if (pagina === 0) {
+
+        agregar("div", "etiqueta", "PARA MI HERMANA");
+
+        agregar("span", "icono", "🎁");
+
+        agregar("h1", "", "ERES LA MEJOR AMIGA QUE ALGUIEN PUEDE TENER");
+
+        agregar(
+            "p",
+            "nostalgia",
+            "PARA LA MEJOR PERSONA DEL MUNDO"
+        );
+
+        boton(
+            "Si eres " + sorpresa.nombre + ", da clic aquí",
+            async () => {
+                await iniciarMusica();
+                avanzar();
+            }
+        );
+
+    }
+
+    // PANTALLA 2 — Mensaje
+
+    else if (pagina === 1) {
+
+        agregar("div", "etiqueta", "¡FELIZ NAVIDAD RIVERS!");
+
+        agregar("span", "icono", "✨");
+
+        agregar("h1", "", sorpresa.nombre);
+
+        agregar("p", "", sorpresa.inicio);
+
+        agregar("p", "", sorpresa.mensaje);
+
+        boton("Da click aquí →", avanzar);
+
+    }
+
+    // PANTALLA 3 — Fotografía
+
+    else if (pagina === 2) {
+
+        agregar("div", "etiqueta", "Esta es mi mejor amiga");
+
+        agregar("h1", "", "Mi mejor recuerdo con Rivers");
+
+        const marco = agregar("div", "polaroid");
+
+        const foto = crear("img");
+
+        foto.src = sorpresa.foto;
+        foto.alt = "Nuestra fotografía";
+
+        foto.onerror = () => {
+            foto.remove();
+
+            marco.prepend(
+                crear("div", "icono", "📷")
+            );
+        };
+
+        marco.append(foto);
+
+        marco.append(
+            crear("div", "firma-foto", "Una de las noches más especiales de mi vida")
+        );
+
+        agregar("p", "nostalgia", sorpresa.recuerdo);
+
+        boton("RIvers... →", avanzar);
+
+    }
+
+    // PANTALLA 4 — Carta
+
+    else if (pagina === 3) {
+
+        agregar("div", "etiqueta", "");
+
+        agregar("h1", "¡Feliz Navidad Rivers!", "💌 Para Rivers");
+
+        const carta = agregar("div", "carta");
+
+        carta.append(
+            crear("p", "", sorpresa.carta)
+        );
+
+        carta.append(
+            crear("p", "nostalgia", sorpresa.firma)
+        );
+
+        boton("Da click aquí", avanzar);
+
+    }
+
+    // PANTALLA 5 — Final
+
+    else if (pagina === 4) {
+
+        agregar("div", "etiqueta", "Te quiero mucho");
+
+        agregar("span", "icono", "🎄");
+
+        agregar("h1", "", sorpresa.final);
+
+        agregar(
+            "p",
+            "nostalgia",
+            "Gracias por siempre estar ahí, pero quiero que sepas que por cualquier cosa, por más miníma que sea, nunca dudes en llamarme, siempre estaré ahí"
+        );
+
+        boton("Nunca olvides que eres única", () => {
+            pagina = 0;
+            mostrar();
+        });
+
+        celebrar();
+
+    }
+
+    const progreso = crear("div", "progreso");
+
+    for (let i = 0; i < 5; i++) {
+
+        progreso.append(
+            crear(
+                "span",
+                "punto" + (i === pagina ? " activo" : "")
+            )
+        );
+
+    }
+
+    escenario.append(progreso);
+
+}
+
+// ==========================================
+// ✨ DESTELLOS DORADOS
+// ==========================================
+
+function celebrar() {
+
+    const capa = document.getElementById("destellos");
+
+    for (let i = 0; i < 40; i++) {
+
+        const estrella = crear("span", "destello", "✦");
+
+        estrella.style.left = "50%";
+        estrella.style.top = "45%";
+
+        estrella.style.fontSize =
+            (Math.random() * 15 + 8) + "px";
+
+        estrella.style.setProperty(
+            "--x",
+            (Math.random() * 650 - 325) + "px"
+        );
+
+        estrella.style.setProperty(
+            "--y",
+            (Math.random() * 500 - 250) + "px"
+        );
+
+        capa.append(estrella);
+
+        setTimeout(() => estrella.remove(), 1400);
+
+    }
+
+}
+
+// ==========================================
+// ❄️ NIEVE ANIMADA
+// ==========================================
+
+const canvas = document.getElementById("nieve");
+const ctx = canvas.getContext("2d");
+
+let ancho;
+let alto;
+
+function ajustar() {
+
+    ancho = window.innerWidth;
+    alto = window.innerHeight;
+
+    canvas.width = ancho;
+    canvas.height = alto;
+
+}
+
+window.addEventListener("resize", ajustar);
+ajustar();
+
+const copos = [];
+
+for (let i = 0; i < 75; i++) {
+
+    copos.push({
+
+        x: Math.random() * ancho,
+        y: Math.random() * alto,
+
+        radio: Math.random() * 2 + 0.5,
+
+        velocidad: Math.random() + 0.35,
+
+        fase: Math.random() * 6
+
+    });
+
+}
+
+const movimientoReducido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function nevar(tiempo) {
+
+    ctx.clearRect(0, 0, ancho, alto);
+
+    for (const copo of copos) {
+
+        if (!movimientoReducido) {
+
+            copo.y += copo.velocidad;
+
+            copo.x += Math.sin(
+                tiempo * 0.001 + copo.fase
+            ) * 0.4;
+
+        }
+
+        if (copo.y > alto) {
+
+            copo.y = -5;
+            copo.x = Math.random() * ancho;
+
+        }
+
+        if (copo.x > ancho) copo.x = 0;
+        if (copo.x < 0) copo.x = ancho;
+
+        ctx.beginPath();
+
+        ctx.fillStyle = "rgba(255, 237, 209, 0.75)";
+
+        ctx.arc(
+            copo.x,
+            copo.y,
+            copo.radio,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+    }
+
+    requestAnimationFrame(nevar);
+
+}
+
+// ==========================================
+// 🎄 LUCES NAVIDEÑAS
+// ==========================================
+
+const ns = "http://www.w3.org/2000/svg";
+
+const bombillas = document.getElementById("bombillas");
+
+const colores = [
+    "#ffce70",
+    "#f68b58",
+    "#e85047",
+    "#ffe0a1"
+];
+
+for (let x = 15, i = 0; x < 1000; x += 32, i++) {
+
+    const luz = document.createElementNS(ns, "circle");
+
+    const mitad = x < 500
+        ? x / 500
+        : (x - 500) / 500;
+
+    const y = (x < 500 ? 5 + 10 * mitad : 15 - 10 * mitad)
+        + Math.sin(mitad * Math.PI) * 34;
+
+    luz.setAttribute("cx", x);
+    luz.setAttribute("cy", y + 4);
+    luz.setAttribute("r", 4);
+
+    luz.setAttribute(
+        "fill",
+        colores[i % colores.length]
+    );
+
+    luz.style.filter = "drop-shadow(0 0 5px #ffb650)";
+
+    bombillas.append(luz);
+
+}
+
+// ==========================================
+// 🎵 MÚSICA NAVIDEÑA NOSTÁLGICA
+// ==========================================
+
+let audio;
+let volumen;
+let temporizador;
+let reproduciendo = false;
+let audioPersonal;
+let notaActual = 0;
+let siguienteTiempo = 0;
+
+const melodias = [
+    659.25, 587.33, 523.25, 587.33,
+    659.25, 783.99, 698.46, 659.25,
+    587.33, 523.25, 493.88, 523.25,
+    587.33, 659.25, 587.33, 0
+];
+
+function tocarNota(frecuencia, tiempo, duracion, nivel, tipo) {
+
+    if (!frecuencia) return;
+
+    const oscilador = audio.createOscillator();
+    const ganancia = audio.createGain();
+
+    oscilador.type = tipo;
+    oscilador.frequency.value = frecuencia;
+
+    ganancia.gain.setValueAtTime(0, tiempo);
+
+    ganancia.gain.linearRampToValueAtTime(
+        nivel,
+        tiempo + 0.025
+    );
+
+    ganancia.gain.exponentialRampToValueAtTime(
+        0.0001,
+        tiempo + duracion
+    );
+
+    oscilador.connect(ganancia);
+    ganancia.connect(volumen);
+
+    oscilador.start(tiempo);
+    oscilador.stop(tiempo + duracion + 0.05);
+
+}
+
+function programarMusica() {
+
+    if (!reproduciendo) return;
+
+    while (siguienteTiempo < audio.currentTime + 0.18) {
+
+        const frecuencia = melodias[
+            notaActual % melodias.length
+        ];
+
+        // Campanitas suaves
+
+        tocarNota(
+            frecuencia,
+            siguienteTiempo,
+            0.85,
+            0.16,
+            "sine"
+        );
+
+        tocarNota(
+            frecuencia * 2,
+            siguienteTiempo,
+            0.42,
+            0.035,
+            "sine"
+        );
+
+        // Acompañamiento grave
+
+        if (notaActual % 4 === 0) {
+
+            const bajos = [
+                130.81, 164.81, 146.83, 130.81
+            ];
+
+            const bajo = bajos[
+                Math.floor(notaActual / 4) % 4
+            ];
+
+            tocarNota(
+                bajo,
+                siguienteTiempo,
+                1.5,
+                0.09,
+                "triangle"
+            );
+
+        }
+
+        siguienteTiempo += 0.46;
+
+        notaActual = (notaActual + 1) % melodias.length;
+
+    }
+
+}
+
+async function iniciarMusica() {
+
+    if (reproduciendo) return;
+
+    try {
+
+        if (sorpresa.musica) {
+
+            if (!audioPersonal) {
+
+                audioPersonal = new Audio(sorpresa.musica);
+                audioPersonal.loop = true;
+                audioPersonal.volume = 0.45;
+
+            }
+
+            await audioPersonal.play();
+
+        } else {
+
+            if (!audio) {
+
+                audio = new (
+                    window.AudioContext ||
+                    window.webkitAudioContext
+                )();
+
+                volumen = audio.createGain();
+
+                volumen.gain.value = 0.55;
+
+                volumen.connect(audio.destination);
+
+            }
+
+            await audio.resume();
+
+            siguienteTiempo = audio.currentTime + 0.05;
+
+            temporizador = setInterval(
+                programarMusica,
+                100
+            );
+
+        }
+
+        reproduciendo = true;
+
+        sonido.hidden = false;
+        sonido.textContent = "♫ Silenciar";
+
+    } catch (error) {
+
+        sonido.hidden = false;
+        sonido.textContent = "♫ Activar música";
+
+    }
+
+}
+
+sonido.onclick = async () => {
+
+    if (reproduciendo) {
+
+        reproduciendo = false;
+
+        clearInterval(temporizador);
+
+        if (audioPersonal) audioPersonal.pause();
+
+        if (audio) await audio.suspend();
+
+        sonido.textContent = "♫ Activar música";
+
+    } else {
+
+        await iniciarMusica();
+
+    }
+
+};
+
+// ==========================================
+// ❤️ INICIAR LA SORPRESA
+// ==========================================
+
+mostrar();
+
+requestAnimationFrame(nevar);
+
+</script>
+
+</body>
+</html>
